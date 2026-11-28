@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>コメント横並び for YouTube</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="title-group">
+          <h1>コメント横並び for YouTube</h1>
+          <p class="subtitle">動画を見ながらコメントを快適に閲覧</p>
+        </div>
+      </header>
+
+      <section class="feature-card">
+        <div class="feature-row">
+          <div class="feature-info">
+            <span class="feature-title">コメントとおすすめを入れ替え</span>
+            <span class="feature-desc">コメントを右側・おすすめを動画下に配置</span>
+          </div>
+          <label class="switch" aria-label="コメントとおすすめの入れ替え">
+            <input id="enabled-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="sub-settings" id="swap-settings-panel">
+          <div class="field">
+            <div class="field-header">
+              <label for="width-range">右側コメント欄の幅</label>
+              <span id="width-value" class="badge">420px</span>
+            </div>
+            <input
+              id="width-range"
+              type="range"
+              min="360"
+              max="560"
+              step="20"
+              value="420"
+            />
+          </div>
+
+          <div class="field">
+            <label for="columns-select">動画下おすすめの列数</label>
+            <select id="columns-select">
+              <option value="auto">自動（ウィンドウ幅に合わせる）</option>
+              <option value="2">2列で固定</option>
+              <option value="3">3列で固定</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-card">
+        <div class="feature-row">
+          <div class="feature-info">
+            <span class="feature-title">返信を閉じるボタンを表示</span>
+            <span class="feature-desc">展開した返信の上下に閉じるボタンを追加</span>
+          </div>
+          <label class="switch" aria-label="返信を閉じるボタンの表示">
+            <input id="reply-collapse-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="status-text">YouTube動画ページで自動反映されます</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

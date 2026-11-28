@@ -1,0 +1,9 @@
+# OS / エディタ生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ビルド・パッケージ生成物
+*.zip
+*.crx
+*.pem

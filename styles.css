@@ -1,0 +1,184 @@
+/**
+ * YouTube コメント横並び（おすすめ入れ替え）スタイルシート
+ * html.yt-swap-active が付与されているときのみ適用されます。
+ */
+
+/* =========================================================
+ * 1. 右カラム（コメント欄の受け皿）とスティッキー配置の確保
+ * ========================================================= */
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] {
+  --ytd-watch-flexy-sidebar-width: var(--yt-swap-sidebar-width, 420px);
+}
+
+/* position: sticky を効かせるため、右カラムの祖先で overflow を遮らない */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #columns,
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary,
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary-inner {
+  overflow: visible !important;
+}
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary {
+  width: var(--yt-swap-sidebar-width, 420px) !important;
+  min-width: var(--yt-swap-sidebar-width, 420px) !important;
+  max-width: var(--yt-swap-sidebar-width, 420px) !important;
+}
+
+/* =========================================================
+ * 2. 右側コメント欄の独立スクロールコンテナ
+ * ========================================================= */
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments {
+  position: sticky;
+  top: calc(var(--ytd-masthead-height, 56px) + 12px);
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px) - 24px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 12px 14px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2));
+  background-color: var(--yt-spec-base-background, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--yt-spec-icon-disabled, rgba(128, 128, 128, 0.4)) transparent;
+}
+
+/* WebKit系スクロールバーの控えめな装飾 */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments::-webkit-scrollbar {
+  width: 6px;
+}
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments::-webkit-scrollbar-thumb {
+  background-color: var(--yt-spec-icon-disabled, rgba(128, 128, 128, 0.4));
+  border-radius: 9999px;
+}
+
+/* コメントヘッダーの上余白を右サイドバー向けにコンパクト化 */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments ytd-comments-header-renderer {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+/* 長いURLや単語で横スクロールが発生しないように折り返す */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments #content-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* コメント入力欄・アイコンが狭くても崩れないように調整 */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #secondary ytd-comments#comments ytd-comment-simplebox-renderer {
+  margin-right: 0 !important;
+}
+
+/* =========================================================
+ * 3. 動画下に移動したおすすめ（関連動画）の複数列グリッド表示
+ * ========================================================= */
+
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2));
+  width: 100%;
+  max-width: none;
+}
+
+/* チップフィルター（すべて / 関連動画 等）は横幅いっぱいに表示 */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related yt-related-chip-cloud-renderer {
+  margin-bottom: 12px;
+}
+
+/* 最新のYouTube関連動画コンテナ（ytd-item-section-renderer > #contents） */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-item-section-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: var(--yt-swap-related-grid, repeat(auto-fill, minmax(340px, 1fr)));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+/* 従来のYouTube関連動画コンテナ（ytd-watch-next-secondary-results-renderer > #items）へのフォールバック */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-watch-next-secondary-results-renderer > #items:not(:has(> ytd-item-section-renderer)) {
+  display: grid !important;
+  grid-template-columns: var(--yt-swap-related-grid, repeat(auto-fill, minmax(340px, 1fr)));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+/* グリッド内の各動画カードがはみ出さないようにする */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-item-section-renderer > #contents > *,
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-watch-next-secondary-results-renderer > #items > * {
+  min-width: 0;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 「さらに読み込む」スピナーや仕切り・広告枠は全幅スパンにする */
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-continuation-item-renderer,
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-reel-shelf-renderer,
+html.yt-swap-active ytd-watch-flexy[is-two-columns_] #below #related ytd-ad-slot-renderer {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+ * 4. コメント返信の折りたたみ（閉じる / 再表示）ボタン
+ * ========================================================= */
+
+.yt-swap-reply-bar {
+  display: flex;
+  align-items: center;
+  margin: 4px 0 6px;
+}
+
+.yt-swap-reply-bar--bottom {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.yt-swap-reply-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--yt-spec-call-to-action, #065fd4);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.yt-swap-reply-btn:hover {
+  background-color: var(--yt-spec-suggested-action, rgba(6, 95, 212, 0.12));
+}
+
+/* 閉じた後の「○ 件の返信 ∨」は元のYouTubeボタンと同じ文字色・雰囲気に合わせる */
+.yt-swap-reply-btn.yt-swap-reply-btn--restore {
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+.yt-swap-reply-btn.yt-swap-reply-btn--restore:hover {
+  background-color: var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.15));
+}
+
+/* 折りたたみ状態では返信一覧と下部ボタン・純正less-repliesを非表示にする */
+ytd-comment-replies-renderer.yt-swap-replies-collapsed > #expanded-threads,
+ytd-comment-replies-renderer.yt-swap-replies-collapsed > #expander #expander-contents,
+ytd-comment-replies-renderer.yt-swap-replies-collapsed > #expander #less-replies,
+ytd-comment-replies-renderer.yt-swap-replies-collapsed > .yt-swap-reply-bar--bottom {
+  display: none !important;
+}
+
+/* 純正の #collapsed-threads がDOMに残っている場合は折りたたみ時に再表示する */
+ytd-comment-replies-renderer.yt-swap-replies-collapsed > #collapsed-threads {
+  display: block !important;
+}
+
